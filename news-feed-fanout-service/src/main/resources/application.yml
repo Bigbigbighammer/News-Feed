@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: news-feed-fanout-service
+  kafka:
+    bootstrap-servers: ${KAFKA_ADDR:localhost:9092}
+    consumer:
+      group-id: fanout-normal-group
+      max-poll-records: 500
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.newsfeed.common.event"
+  neo4j:
+    uri: bolt://${NEO4J_ADDR:localhost:7687}
+    authentication:
+      username: neo4j
+      password: ${NEO4J_PASSWORD:devpass}
+  data:
+    redis:
+      cluster:
+        nodes: ${REDIS_NODES:localhost:6379}
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+        enabled: false
