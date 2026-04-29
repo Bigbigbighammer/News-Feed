@@ -1,0 +1,19 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: news-feed-feed-service
+  data:
+    redis:
+      cluster:
+        nodes: ${REDIS_NODES:localhost:6379}
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+        enabled: false
+
+redisson:
+  single-server-config:
+    address: ${REDISSON_ADDR:redis://localhost:6379}
