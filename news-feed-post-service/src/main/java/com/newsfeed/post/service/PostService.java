@@ -74,6 +74,9 @@ public class PostService {
         // Persist to MySQL
         postRepository.insert(post);
 
+        // Write to Redis post cache
+        cachePost(post);
+
         // Send to Kafka for fanout
         kafkaProducer.sendPostEvent(postId, uid, now);
 
@@ -93,6 +96,15 @@ public class PostService {
             String.valueOf(5),
             String.valueOf(System.currentTimeMillis() / 1000));
         return Long.valueOf(1).equals(result);
+    }
+
+    private void cachePost(Post post) {
+        try {
+            String json = new ObjectMapper().writeValueAsString(post);
+            redisTemplate.opsForValue().set("post:" + post.getId(), json);
+        } catch (JsonProcessingException e) {
+            // Log and continue — cache write failure is non-fatal
+        }
     }
 
     private Post buildPost(long postId, long userId, PostRequest request,

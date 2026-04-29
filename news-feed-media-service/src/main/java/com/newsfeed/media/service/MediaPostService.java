@@ -28,6 +28,9 @@ public class MediaPostService {
         post.setMediaUrls(jsonUrls);
         post.setUpdatedAt(System.currentTimeMillis());
         postMapper.updateById(post);
+
+        // Update Redis cache with CDN URLs
+        updatePostCache(post);
     }
 
     public void markAsFailed(long postId, String reason) {
@@ -36,5 +39,17 @@ public class MediaPostService {
         post.setStatus("failed");
         post.setUpdatedAt(System.currentTimeMillis());
         postMapper.updateById(post);
+
+        // Update Redis cache to reflect failure
+        updatePostCache(post);
+    }
+
+    private void updatePostCache(Post post) {
+        try {
+            String json = objectMapper.writeValueAsString(post);
+            redisTemplate.opsForValue().set("post:" + post.getId(), json);
+        } catch (JsonProcessingException e) {
+            // Log and continue
+        }
     }
 }
