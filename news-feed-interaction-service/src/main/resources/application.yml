@@ -1,0 +1,14 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: news-feed-interaction-service
+  data:
+    redis:
+      cluster:
+        nodes: ${REDIS_NODES:localhost:6379}
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+        enabled: false

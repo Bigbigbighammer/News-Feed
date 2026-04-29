@@ -21,6 +21,7 @@
         <module>news-feed-interaction-service</module>
         <module>news-feed-media-service</module>
         <module>news-feed-notification-service</module>
+        <module>news-feed-integration-tests</module>
     </modules>
     <properties>
         <java.version>17</java.version>

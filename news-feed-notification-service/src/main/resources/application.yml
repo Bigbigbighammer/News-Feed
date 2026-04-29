@@ -1,0 +1,10 @@
+server:
+  port: 8086
+spring:
+  application:
+    name: news-feed-notification-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+        enabled: false
