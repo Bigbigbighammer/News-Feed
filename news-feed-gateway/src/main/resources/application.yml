@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: news-feed-gateway
+  main:
+    web-application-type: reactive
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+        enabled: false
+      config:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+        enabled: false
+    sentinel:
+      transport:
+        dashboard: ${SENTINEL_DASHBOARD:localhost:8080}
+      eager: true
+    gateway:
+      routes:
+        - id: post-service
+          uri: lb://news-feed-post-service
+          predicates:
+            - Path=/v1/posts/**
+        - id: upload-credentials
+          uri: lb://news-feed-post-service
+          predicates:
+            - Path=/v1/upload/**
+        - id: feed-service
+          uri: lb://news-feed-feed-service
+          predicates:
+            - Path=/v1/me/feed
+        - id: interaction-service
+          uri: lb://news-feed-interaction-service
+          predicates:
+            - Path=/v1/posts/*/like,/v1/posts/*/replies
+        - id: notification-service
+          uri: lb://news-feed-notification-service
+          predicates:
+            - Path=/v1/notifications/**
+
+jwt:
+  secret: ${JWT_SECRET:test-secret-key-for-jwt-signing-256-bits-minimum!!}
+  access-token-expiration: 900000
+  refresh-token-expiration: 604800000
