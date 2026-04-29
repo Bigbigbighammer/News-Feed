@@ -29,6 +29,7 @@
         <spring-cloud-alibaba.version>2023.0.1.0</spring-cloud-alibaba.version>
         <shardingsphere.version>5.4.1</shardingsphere.version>
         <redisson.version>3.27.2</redisson.version>
+        <mybatis-plus.version>3.5.5</mybatis-plus.version>
     </properties>
     <dependencyManagement>
         <dependencies>

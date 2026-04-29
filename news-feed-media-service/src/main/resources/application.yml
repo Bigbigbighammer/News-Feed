@@ -3,6 +3,11 @@ server:
 spring:
   application:
     name: news-feed-media-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/newsfeed?allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: ${DB_PASSWORD:devpass}
+    driver-class-name: com.mysql.cj.jdbc.Driver
   kafka:
     bootstrap-servers: ${KAFKA_ADDR:localhost:9092}
     consumer:

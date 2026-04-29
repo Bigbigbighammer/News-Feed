@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__drawio__get_diagram",
+      "Bash(mkdir -p news-feed-common/src/main/java/com/newsfeed/common)",
+      "Bash(mkdir -p news-feed-gateway/src/main/java/com/newsfeed/gateway)",
+      "Bash(mkdir -p news-feed-post-service/src/main/java/com/newsfeed/post)",
+      "Bash(mkdir -p news-feed-fanout-service/src/main/java/com/newsfeed/fanout)",
+      "Bash(mkdir -p news-feed-feed-service/src/main/java/com/newsfeed/feed)",
+      "Bash(mkdir -p __TRACKED_VAR__/src/main/resources)",
+      "Bash(mkdir -p __TRACKED_VAR__/src/test/java)",
+      "Bash(mkdir -p __TRACKED_VAR__/src/test/resources)",
+      "Bash(touch __TRACKED_VAR__/src/main/resources/.gitkeep)",
+      "Bash(touch __TRACKED_VAR__/src/test/java/.gitkeep)",
+      "Bash(\"D:/develop/apache-maven-3.9.9/bin/mvn\" clean:*)",
+      "Bash(\"D:/develop/apache-maven-3.9.9/bin/mvn\" test:*)",
+      "Bash(D:/develop/apache-maven-3.9.9/bin/mvn install:*)",
+      "Bash(/d/develop/apache-maven-3.9.9/bin/mvn compile:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(D:/develop/apache-maven-3.9.9/bin/mvn:*)"
+    ]
+  }
+}

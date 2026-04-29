@@ -2,17 +2,21 @@ package com.newsfeed.post.service;
 
 import com.newsfeed.common.dto.PostRequest;
 import com.newsfeed.common.dto.PostResponse;
+import com.newsfeed.common.entity.Post;
 import com.newsfeed.common.exception.BusinessException;
 import com.newsfeed.common.exception.ErrorCode;
 import com.newsfeed.common.util.SnowflakeIdGenerator;
 import com.newsfeed.post.kafka.PostKafkaProducer;
 import com.newsfeed.post.repository.PostRepository;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
+import java.util.List;
 
 @Service
 public class PostService {
@@ -64,9 +68,11 @@ public class PostService {
         long postId = idGenerator.nextId(uid);
         long now = System.currentTimeMillis();
 
+        // Build Post entity
+        Post post = buildPost(postId, uid, request, idempotencyKey, now);
+
         // Persist to MySQL
-        postRepository.insert(postId, uid, request.getContent(),
-            request.getMediaUrls(), request.getVisibility(), idempotencyKey, now);
+        postRepository.insert(post);
 
         // Send to Kafka for fanout
         kafkaProducer.sendPostEvent(postId, uid, now);
@@ -87,5 +93,33 @@ public class PostService {
             String.valueOf(5),
             String.valueOf(System.currentTimeMillis() / 1000));
         return Long.valueOf(1).equals(result);
+    }
+
+    private Post buildPost(long postId, long userId, PostRequest request,
+                           String idempotencyKey, long now) {
+        ObjectMapper mapper = new ObjectMapper();
+        String mediaJson = "[]";
+        List<String> mediaUrls = request.getMediaUrls();
+        if (mediaUrls != null && !mediaUrls.isEmpty()) {
+            try {
+                mediaJson = mapper.writeValueAsString(mediaUrls);
+            } catch (JsonProcessingException e) {
+                mediaJson = "[]";
+            }
+        }
+        return Post.builder()
+            .id(postId)
+            .userId(userId)
+            .content(request.getContent())
+            .mediaUrls(mediaJson)
+            .visibility(request.getVisibility())
+            .status("pending_media")
+            .idempotencyKey(idempotencyKey)
+            .likeCount(0)
+            .replyCount(0)
+            .shareCount(0)
+            .createdAt(now)
+            .updatedAt(now)
+            .build();
     }
 }
