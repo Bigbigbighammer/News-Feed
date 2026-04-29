@@ -1,0 +1,79 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    
+    <!-- LB -->
+    <mxCell id="lb" value="负载均衡器\n(Spring Cloud Gateway)" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12" vertex="1" parent="1">
+      <mxGeometry x="320" y="20" width="160" height="50" as="geometry"/>
+    </mxCell>
+    
+    <!-- Web Server -->
+    <mxCell id="web" value="Web 服务层\n(Spring Boot)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12" vertex="1" parent="1">
+      <mxGeometry x="320" y="110" width="160" height="50" as="geometry"/>
+    </mxCell>
+    
+    <!-- Post Service -->
+    <mxCell id="post" value="帖子服务" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=12" vertex="1" parent="1">
+      <mxGeometry x="60" y="220" width="130" height="55" as="geometry"/>
+    </mxCell>
+    
+    <!-- Fanout Service -->
+    <mxCell id="fanout" value="广播服务\n(Fanout)" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=12" vertex="1" parent="1">
+      <mxGeometry x="240" y="220" width="130" height="55" as="geometry"/>
+    </mxCell>
+    
+    <!-- News Feed Service -->
+    <mxCell id="feed" value="News Feed 服务" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=12" vertex="1" parent="1">
+      <mxGeometry x="420" y="220" width="130" height="55" as="geometry"/>
+    </mxCell>
+    
+    <!-- Notification Service -->
+    <mxCell id="notif" value="通知服务" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=12" vertex="1" parent="1">
+      <mxGeometry x="600" y="220" width="130" height="55" as="geometry"/>
+    </mxCell>
+    
+    <!-- MySQL -->
+    <mxCell id="mysql" value="MySQL\n(帖子持久化)" style="shape=cylinder3;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="60" y="340" width="100" height="65" as="geometry"/>
+    </mxCell>
+    
+    <!-- Redis -->
+    <mxCell id="redis" value="Redis Cluster\n(5层缓存)" style="shape=cylinder3;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="200" y="340" width="110" height="65" as="geometry"/>
+    </mxCell>
+    
+    <!-- Kafka -->
+    <mxCell id="kafka" value="Kafka\n(消息队列)" style="shape=cylinder3;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="350" y="340" width="100" height="65" as="geometry"/>
+    </mxCell>
+    
+    <!-- Neo4j -->
+    <mxCell id="neo4j" value="Neo4j\n(社交图谱)" style="shape=cylinder3;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="490" y="340" width="100" height="65" as="geometry"/>
+    </mxCell>
+    
+    <!-- CDN -->
+    <mxCell id="cdn" value="CDN\n(多媒体)" style="shape=cylinder3;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="630" y="340" width="100" height="65" as="geometry"/>
+    </mxCell>
+    
+    <!-- Edges -->
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="lb" target="web">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="web" target="post"/>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="web" target="fanout"/>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="web" target="feed"/>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="web" target="notif"/>
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="post" target="mysql"/>
+    <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="fanout" target="neo4j"/>
+    <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="fanout" target="kafka"/>
+    <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="feed" target="redis"/>
+    
+    <!-- Legend -->
+    <mxCell id="legend" value="News Feed 系统架构 v0.1 — 技术选型概览" style="text;html=1;fontSize=10;fontColor=#666;align=left" vertex="1" parent="1">
+      <mxGeometry x="40" y="440" width="400" height="20" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

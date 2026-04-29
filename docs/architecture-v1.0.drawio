@@ -1,0 +1,162 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    
+    <!-- Title -->
+    <mxCell id="title" value="News Feed 系统架构 v1.0 — 生产级设计" style="text;html=1;fontSize=16;fontColor=#1a1a2e;fontStyle=1;align=center" vertex="1" parent="1">
+      <mxGeometry x="200" y="10" width="600" height="30" as="geometry"/>
+    </mxCell>
+    
+    <!-- ====== User/Client ====== -->
+    <mxCell id="client" value="客户端" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=13" vertex="1" parent="1">
+      <mxGeometry x="340" y="50" width="120" height="40" as="geometry"/>
+    </mxCell>
+    
+    <!-- ====== Gateway Layer ====== -->
+    <mxCell id="gateway" value="Spring Cloud Gateway&#xa;(认证/限流/路由)" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12" vertex="1" parent="1">
+      <mxGeometry x="320" y="130" width="160" height="50" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="nacos" value="Nacos&#xa;(注册/配置)" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11" vertex="1" parent="1">
+      <mxGeometry x="520" y="130" width="100" height="50" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="sentinel" value="Sentinel&#xa;(熔断/限流)" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11" vertex="1" parent="1">
+      <mxGeometry x="640" y="130" width="100" height="50" as="geometry"/>
+    </mxCell>
+    
+    <!-- ====== Business Services ====== -->
+    <mxCell id="post-svc" value="帖子服务&#xa;CRUD / 持久化" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12" vertex="1" parent="1">
+      <mxGeometry x="40" y="250" width="120" height="55" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="fanout-svc" value="广播服务&#xa;Fanout Worker" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12" vertex="1" parent="1">
+      <mxGeometry x="210" y="250" width="120" height="55" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="feed-svc" value="News Feed 服务&#xa;Feed 构建/合并" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12" vertex="1" parent="1">
+      <mxGeometry x="380" y="250" width="120" height="55" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="media-svc" value="媒体处理服务&#xa;审核/转码/缩略图" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12" vertex="1" parent="1">
+      <mxGeometry x="550" y="250" width="120" height="55" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="notif-svc" value="通知服务&#xa;(接口占位)" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=12;dashed=1" vertex="1" parent="1">
+      <mxGeometry x="720" y="250" width="100" height="55" as="geometry"/>
+    </mxCell>
+    
+    <!-- ====== Data Layer ====== -->
+    <!-- MySQL -->
+    <mxCell id="mysql" value="MySQL 64分片&#xa;(ShardingSphere-JDBC)&#xa;8库×8表" style="shape=cylinder3;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="40" y="380" width="110" height="70" as="geometry"/>
+    </mxCell>
+    
+    <!-- Redis Cluster 1 -->
+    <mxCell id="redis-core" value="Redis Cluster 1&#xa;News Feed + Content&#xa;(核心读路径)" style="shape=cylinder3;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=10;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="190" y="380" width="120" height="70" as="geometry"/>
+    </mxCell>
+    
+    <!-- Redis Cluster 2 -->
+    <mxCell id="redis-social" value="Redis Cluster 2&#xa;Social Graph&#xa;(强一致关系)" style="shape=cylinder3;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=10;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="340" y="380" width="120" height="70" as="geometry"/>
+    </mxCell>
+    
+    <!-- Redis Cluster 3 -->
+    <mxCell id="redis-counter" value="Redis Cluster 3&#xa;Operation + Counter&#xa;(高写轻状态)" style="shape=cylinder3;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=10;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="490" y="380" width="120" height="70" as="geometry"/>
+    </mxCell>
+    
+    <!-- Kafka -->
+    <mxCell id="kafka" value="Kafka&#xa;fanout-normal&#xa;fanout-celebrity&#xa;fanout-dlq" style="shape=cylinder3;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=10;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="650" y="380" width="110" height="70" as="geometry"/>
+    </mxCell>
+    
+    <!-- Neo4j -->
+    <mxCell id="neo4j" value="Neo4j Causal Cluster&#xa;3 Core + 10-15 Read&#xa;Fabric 分片" style="shape=cylinder3;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=10;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="40" y="520" width="130" height="70" as="geometry"/>
+    </mxCell>
+    
+    <!-- Object Storage -->
+    <mxCell id="oss" value="Object Storage&#xa;(多媒体原始文件)" style="shape=cylinder3;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=10;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="210" y="520" width="120" height="70" as="geometry"/>
+    </mxCell>
+    
+    <!-- CDN -->
+    <mxCell id="cdn" value="CDN&#xa;(HTTPS 加速)" style="shape=cylinder3;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=10;whiteSpace=wrap" vertex="1" parent="1">
+      <mxGeometry x="370" y="520" width="120" height="70" as="geometry"/>
+    </mxCell>
+    
+    <!-- Monitoring -->
+    <mxCell id="monitor" value="可观测性平台&#xa;Prometheus + Grafana&#xa;SkyWalking (APM)" style="rounded=1;fillColor=#f5f5f5;strokeColor=#666;fontStyle=1;fontSize=10;strokeDasharray=3" vertex="1" parent="1">
+      <mxGeometry x="540" y="520" width="140" height="70" as="geometry"/>
+    </mxCell>
+    
+    <!-- ====== Edges - Client to Gateway ====== -->
+    <mxCell id="e-c-g" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="client" target="gateway">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+    <!-- Gateway to Services -->
+    <mxCell id="e-gw-post" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="gateway" target="post-svc">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-gw-feed" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="gateway" target="feed-svc">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-gw-media" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="gateway" target="media-svc">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+    <!-- Post Service -> MySQL -->
+    <mxCell id="e-post-mysql" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="post-svc" target="mysql">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+    <!-- Post Service -> Kafka -->
+    <mxCell id="e-post-kafka" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="post-svc" target="kafka">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+    <!-- Fanout -> Neo4j -->
+    <mxCell id="e-fanout-neo4j" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="fanout-svc" target="neo4j">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+    <!-- Fanout -> Kafka -->
+    <mxCell id="e-fanout-kafka" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="fanout-svc" target="kafka">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+    <!-- Fanout -> Redis -->
+    <mxCell id="e-fanout-redis" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="fanout-svc" target="redis-core">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+    <!-- Feed Service -> Redis -->
+    <mxCell id="e-feed-redis" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="feed-svc" target="redis-core">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-feed-redis2" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="feed-svc" target="redis-counter">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+    <!-- Media Service -> Object Storage / CDN -->
+    <mxCell id="e-media-oss" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="media-svc" target="oss">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-media-cdn" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1" edge="1" parent="1" source="media-svc" target="cdn">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+    <!-- Gateway to Nacos/Sentinel (dependency) -->
+    <mxCell id="e-gw-nacos" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1;dashed=1" edge="1" parent="1" source="gateway" target="nacos">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-gw-sentinel" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;curved=1;dashed=1" edge="1" parent="1" source="gateway" target="sentinel">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+  </root>
+</mxGraphModel>
